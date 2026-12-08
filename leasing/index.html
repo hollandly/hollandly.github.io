@@ -270,7 +270,8 @@
 
       <div class="foot-note">
         计算内核复刻自「货车租赁决策模型 V31」，经 10 组参数分支（4 车型 × 新车/二手 × 买断/换电 × 租期 2–10 年 × 违约 0–20%）与 LibreOffice 重算比对，全部一致。<br>
-        本工具仅供决策测算参考，实际商务以正式合同与财务口径为准。
+        本工具仅供决策测算参考，实际商务以正式合同与财务口径为准。<br>
+        <span style="display:inline-block;margin-top:10px;color:var(--accent2);font-weight:600">著作人：hollandly</span>
       </div>
     </main>
   </div>
@@ -327,7 +328,7 @@ function compute(p){
   const endAge=buyAge+term, rvEnd=v.rv;
   const residRate=age=>Math.max(scrap, Math.pow(rvEnd, Math.min(age,15)/life));
   const rrEnd=residRate(endAge), rrBuy=residRate(buyAge);
-  const salvage=price*rrEnd*cond;
+  const rawSalvage=price*rrEnd*cond;
   const buyMkt=buyAge===0?price:price*rrBuy;
 
   let costBase;
@@ -336,6 +337,9 @@ function compute(p){
     const battDeduct=(charge==="换电"&&v.battRatio>0)?price*v.battRatio:0;
     costBase=price-subsidy-price*v.taxExempt-battDeduct;
   } else { costBase=price*rrBuy*(1+txn); }
+  // 残值不得超过实际投入成本（换电扣电池后短租期残值可能高于净购置价，否则月租算成负数）
+  const salvage=Math.min(rawSalvage, costBase);
+  const salvageCapped = rawSalvage > costBase;
 
   let battMonth=0;
   if(v.battRatio>0){const reserve=Math.round(price*v.battRatio/(v.battYears*12)); battMonth=charge==="换电"?v.swapFee:reserve;}
@@ -389,7 +393,7 @@ function compute(p){
     ? +Object.keys(matrix).reduce((a,b)=>matrix[a].retain>matrix[b].retain?a:b)
     : +Object.keys(matrix).reduce((a,b)=>matrix[a].score>matrix[b].score?a:b);
 
-  return {price,costBase,salvage,rrEnd,cond,monthly,contractIrr,riskIrr,hold,
+  return {price,costBase,salvage,rawSalvage,salvageCapped,rrEnd,cond,monthly,contractIrr,riskIrr,hold,
           netPre,retain:netPre-monthly,retainCap,residRate,rrBuy,buyMkt,matrix,recommend,
           used:{val1:buyAge,val2:price*residRate(buyAge),val3:price*residRate(buyAge)*txn,val4:costBase,
                 val5:(costBase-salvage/Math.pow(1+mr,n))*mr/(1-Math.pow(1+mr,-n)),val6:hold,val7:monthly}};
@@ -496,6 +500,7 @@ function render(){
     `综合评分推荐租期 <b>${c.recommend} 年</b>，期末残值 <b>${fmt(c.salvage)} 元</b>（残值率 ${pct(c.rrEnd)}）。`;
 
   const warns=[];
+  if(c.salvageCapped) warns.push(`⚠ 该组合下市场残值（${fmt(c.rawSalvage)}元）高于实际投入成本（${fmt(c.costBase)}元），测算已按成本封顶处理——多见于换电模式短租期，此时残值口径不再适用，建议延长租期。`);
   if(!rentOk) warns.push('⚠ 司机租金后留存低于目标，建议缩短租期、下调目标 IRR 或提高司机收入。');
   if(c.riskIrr<0) warns.push('⚠ 风险调整 IRR 为负：当前违约率下预期亏损，需降低违约风险或提高定价。');
   const allUnaff=Object.values(c.matrix).every(m=>m.affordable==="不可承受");
