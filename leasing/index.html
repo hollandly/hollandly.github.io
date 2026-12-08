@@ -119,7 +119,7 @@
         <div class="field">
           <label>车型</label>
           <select id="vehicle">
-            <option>纯电</option><option>普通柴油</option><option>冷藏车</option><option>氢能</option>
+            <option>纯电</option><option>普通柴油</option><option>冷藏车</option><option>氢电混合</option>
           </select>
         </div>
         <div class="field" id="chargeField">
@@ -281,7 +281,7 @@
 const VEHICLES = {
   "普通柴油": {price:150000, energy:1.5,  charge:1.0,  maint:1.0, rv:0.23, taxExempt:0.0, effLoss:0.0,  battRatio:0.0, battYears:0, swapFee:0},
   "冷藏车":   {price:200000, energy:1.5,  charge:1.0,  maint:1.1, rv:0.19, taxExempt:0.0, effLoss:0.0,  battRatio:0.0, battYears:0, swapFee:0},
-  "氢能":     {price:350000, energy:3.0,  charge:1.0,  maint:1.2, rv:0.10, taxExempt:0.0, effLoss:0.0,  battRatio:0.0, battYears:0, swapFee:0},
+  "氢电混合": {price:350000, energy:1.8,  charge:1.1,  maint:1.2, rv:0.12, taxExempt:0.0, effLoss:0.0,  battRatio:0.15, battYears:8, swapFee:0},
   "纯电":     {price:220000, energy:0.45, charge:1.15, maint:0.6, rv:0.12, taxExempt:0.1, effLoss:0.05, battRatio:0.4, battYears:8, swapFee:1200},
 };
 
