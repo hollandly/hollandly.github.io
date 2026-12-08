@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>货车租赁决策模型 · 在线测算</title>
+<link rel="icon" type="image/png" href="favicon.png">
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <style>
   :root{
@@ -85,6 +86,9 @@
   .mini .l{font-size:11px;color:var(--txt3)}
   .mini .v{font-size:17px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
   .foot-note{text-align:center;color:var(--txt3);font-size:11px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+  .author{display:inline-flex;align-items:center;gap:9px;margin-top:13px;padding:7px 16px;border:1px solid var(--line2);border-radius:24px;background:rgba(59,130,246,.06);color:var(--txt2);font-size:12px}
+  .author img{width:22px;height:22px;object-fit:contain;background:#fff;border-radius:5px;padding:2px}
+  .author b{color:var(--accent2);font-weight:700}
   .pos{color:var(--green)} .neg{color:var(--red)}
   .hint{font-size:10px;color:var(--txt3);margin-top:4px}
   /* ===== 移动端优化 ===== */
@@ -322,7 +326,7 @@
       <div class="foot-note">
         计算内核复刻自「货车租赁决策模型 V31」，经 10 组参数分支（4 车型 × 新车/二手 × 买断/换电 × 租期 2–10 年 × 违约 0–20%）与 LibreOffice 重算比对，全部一致。<br>
         本工具仅供决策测算参考，实际商务以正式合同与财务口径为准。<br>
-        <span style="display:inline-block;margin-top:10px;color:var(--accent2);font-weight:600">著作人：hollandly</span>
+        <span class="author"><img src="logo.png" alt="hollandly logo"> 著作人：<b>hollandly</b></span>
       </div>
     </main>
   </div>
