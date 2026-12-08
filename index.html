@@ -104,40 +104,82 @@
   /* 编辑类大表格窄屏横向滚动，避免溢出看不全 */
   .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   #logTable, #rcTable { overflow-x: auto; }
-  /* 复选框放大 + 主题色，触屏更好点 */
-  .card input[type="checkbox"] { width: 16px !important; height: 16px !important; accent-color: var(--brand); }
+  /* 复选框放大 + 主题色，触屏更好点；label 整行可点 */
+  .card input[type="checkbox"] { width: 17px !important; height: 17px !important; accent-color: var(--brand); flex: 0 0 auto; }
+  .card label:has(input[type="checkbox"]) { cursor: pointer; user-select: none; }
   /* 去除按钮 300ms 延迟；标签页吸附到顶部，长表单滚动时始终可切换 */
-  .btn, .btn-mini, .tab { touch-action: manipulation; }
+  .btn, .btn-mini, .tab, select, input[type="checkbox"] { touch-action: manipulation; }
   .tabs { position: sticky; top: 0; z-index: 20; background: var(--bg);
     box-shadow: 0 1px 0 var(--line); padding-top: 2px; }
+  /* 输入/选择统一高度，触控友好 */
+  input, select { min-height: 40px; }
+  /* 明细表：定义标签列/值列，便于手机端堆叠 */
+  table.detail td:first-child { white-space: normal; }
 
   /* 平板/手机：输入框 16px 防止 iOS 聚焦时整页自动放大 */
   @media (max-width: 768px) {
     input, select, textarea { font-size: 16px; }
   }
-  /* 手机：紧凑留白、标签横滑、触控目标加大 */
+
+  /* 手机（≤600px）：全面适配 */
   @media (max-width: 600px) {
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-size: 15px; }
     header { padding: calc(14px + env(safe-area-inset-top)) 16px 14px; }
     header h1 { font-size: 17px; }
-    .wrap { padding: 12px 14px 64px; }
+    header p { font-size: 12px; line-height: 1.5; }
+    .wrap { padding: 12px 12px calc(56px + env(safe-area-inset-bottom)); }
+    /* 标签栏：横向滑动 + 渐隐提示右滑 */
     .tabs { flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 6px;
-      -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 88%, transparent 100%); }
     .tabs::-webkit-scrollbar { display: none; }
-    .tab { flex: 0 0 auto; white-space: nowrap; padding: 8px 14px; }
-    .btn, .btn-mini { min-height: 44px; }
-    .btn { padding: 11px 16px; }
-    .btn-mini { padding: 10px 14px; }
+    .tab { flex: 0 0 auto; white-space: nowrap; padding: 9px 15px; font-size: 14px; }
+    /* 表单单列：起终点城市在 600px 即竖排，避免 placeholder 被截断 */
+    .form-grid, .map-grid { grid-template-columns: 1fr; }
+    .city-row { flex-direction: column; gap: 0; }
     .card { padding: 14px; }
-    .card h2 { font-size: 14px; }
+    .card h2 { font-size: 15px; }
+    /* 触控目标 ≥44px */
+    .btn, .btn-mini, .tab { min-height: 44px; }
+    .btn { padding: 11px 16px; font-size: 14px; }
+    .btn-mini { padding: 10px 14px; font-size: 13px; }
+    input, select { min-height: 44px; }
+    label { font-size: 13px; margin: 12px 0 6px; }
+    .hint, .oil-note { font-size: 12px; line-height: 1.5; }
+    /* KPI 两列，紧凑 */
+    .kpi-grid { gap: 8px; }
+    .kpi { padding: 10px; }
+    .kpi-label { font-size: 11px; }
+    .kpi-val { font-size: 15px; word-break: break-all; }
+    .kpi-sub { font-size: 10px; }
+    .decision { font-size: 16px; padding: 12px; }
+    /* 成本条形图：标签换行、数值右对齐、增加行高 */
+    .bar-label { width: 68px; font-size: 10.5px; line-height: 1.25; white-space: normal; word-break: break-all; }
+    .bar-val { width: 76px; font-size: 11px; }
+    .bar-track { height: 14px; }
+    .bar-row { gap: 6px; margin: 10px 0; }
+    /* 结果明细表：手机端改为「标签一行 + 值一行」堆叠，避免长文本挤压 */
+    table.detail { font-size: 13px; }
+    table.detail tr { display: flex; flex-direction: column; border-bottom: 1px solid var(--line); padding: 8px 0; }
+    table.detail tr:last-child { border-bottom: none; }
+    table.detail td { border: none; padding: 1px 0; }
+    table.detail td:first-child { color: var(--muted); font-size: 12px; }
+    table.detail td:last-child { text-align: left; font-weight: 500; font-size: 13.5px; line-height: 1.5; padding-left: 10px; }
+    /* 编辑表格窄屏横滑 */
     table.edit { font-size: 11px; }
     table.edit input { width: 58px; padding: 5px 4px; }
-    .kpi-val { font-size: 16px; }
-    .decision { font-size: 17px; }
+    /* 高级 JSON 框 */
+    textarea { font-size: 13px; min-height: 130px; }
+    /* 底部署名 */
+    footer { padding-bottom: calc(24px + env(safe-area-inset-bottom)) !important; }
   }
-  /* 超小屏：起终点输入框竖排、KPI 单列 */
+  /* 超小屏（≤380px）：KPI 单列 */
   @media (max-width: 380px) {
-    .city-row { flex-direction: column; }
     .kpi-grid { grid-template-columns: 1fr; }
+    .bar-label { width: 56px; }
+    .bar-val { width: 70px; }
   }
 </style>
 </head>
@@ -495,11 +537,11 @@
   </div>
 </div>
 
-<script src="data.js?v=20261001ac"></script>
-<script src="cities.js?v=20261001ac"></script>
-<script src="districts.js?v=20261001ac"></script>
-<script src="model.js?v=20261001ac"></script>
-<script src="app.js?v=20261001ac"></script>
+<script src="data.js?v=20261001ad"></script>
+<script src="cities.js?v=20261001ad"></script>
+<script src="districts.js?v=20261001ad"></script>
+<script src="model.js?v=20261001ad"></script>
+<script src="app.js?v=20261001ad"></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

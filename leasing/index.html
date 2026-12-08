@@ -87,6 +87,45 @@
   .foot-note{text-align:center;color:var(--txt3);font-size:11px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
   .pos{color:var(--green)} .neg{color:var(--red)}
   .hint{font-size:10px;color:var(--txt3);margin-top:4px}
+
+  /* ===== 移动端适配 ===== */
+  /* 表格窄屏横向滚动容器 */
+  .tbl-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media(max-width:768px){
+    html{-webkit-text-size-adjust:100%}
+    .wrap{padding:0 14px calc(48px + env(safe-area-inset-bottom))}
+    header{padding:calc(18px + env(safe-area-inset-top)) 0 16px;gap:10px}
+    h1{font-size:19px}
+    .sub{font-size:11px;line-height:1.5}
+    .badge{font-size:10px;padding:5px 10px}
+    /* 参数面板不再 sticky（手机滚动时占屏） */
+    .panel{position:static;padding:16px}
+    .sec{padding:16px}
+    /* 输入/选择/按钮触控目标加大，防 iOS 缩放 */
+    select,input[type=number]{font-size:16px;min-height:44px;padding:10px 12px}
+    input[type=range]{height:28px}
+    .seg{flex-wrap:wrap}
+    .seg button{padding:11px 4px;font-size:13px;min-height:44px}
+    .btn{padding:12px;min-height:44px;font-size:13px}
+    .btn-row{flex-wrap:wrap}
+    /* KPI 两列 */
+    .kpis{grid-template-columns:1fr 1fr;gap:10px}
+    .kpi{padding:14px}
+    .kpi .num{font-size:22px}
+    .kpi .lab{font-size:11px}
+    .grid2{grid-template-columns:1fr}
+    /* 表格：允许横滑，字号略增 */
+    table{font-size:12px;min-width:420px}
+    th,td{padding:9px 6px}
+    /* 步骤/concl 内边距收紧 */
+    .concl{padding:14px;font-size:12px;line-height:1.8}
+    .warn{padding:10px 12px;font-size:12px}
+    .foot-note{padding-bottom:env(safe-area-inset-bottom)}
+  }
+  @media(max-width:380px){
+    .kpis{grid-template-columns:1fr}
+    .kpi .num{font-size:24px}
+  }
 </style>
 </head>
 <body>
